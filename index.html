@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=5.0, viewport-fit=cover">
+  <title>SPRAY RUSSIA · Граффити культура</title>
+  <!-- Подключение современного шрифта для остроты стиля -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Montserrat', sans-serif;
+      color: #f1f1f1;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Основной контейнер сайта */
+    .site-wrapper {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* --- ЧЁРНО-ОРАНЖЕВО-КРАСНАЯ ПАЛИТРА --- */
+    :root {
+      --deep-black: #0d0d0d;
+      --orange-fire: #ff6b1a;
+      --orange-bright: #ff8c42;
+      --red-aggressive: #d32f2f;
+      --red-dark: #b71c1c;
+      --dark-surface: #1a1a1a;
+      --border-glow: #ff4d1e;
+    }
+
+    /* Карточки и секции */
+    .card {
+      background: var(--dark-surface);
+      border: 1px solid #2a2a2a;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 10px 25px rgba(255, 69, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--orange-fire);
+      box-shadow: 0 12px 30px rgba(255, 90, 20, 0.25);
+    }
+
+    /* Шапка — первый блок с контактом основателя */
+    .founder-contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(105deg, #1f1f1f 0%, #0f0f0f 100%);
+      border-bottom: 2px solid var(--red-aggressive);
+      border-radius: 32px;
+      padding: 1.2rem 2rem;
+    }
+
+    .founder-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ccc;
+    }
+
+    .founder-text span {
+      color: var(--orange-bright);
+      font-weight: 800;
+    }
+
+    .founder-link {
+      background: var(--red-aggressive);
+      color: white;
+      text-decoration: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.25s;
+      border: 1px solid #ff5e3a;
+      background: #c62828;
+      letter-spacing: 0.6px;
+    }
+
+    .founder-link:hover {
+      background: #e53935;
+      border-color: var(--orange-fire);
+      box-shadow: 0 0 18px #ff3d00;
+      transform: scale(1.02);
+    }
+
+    /* Главный заголовок игры */
+    .main-title {
+      font-size: 3.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      text-shadow: 3px 3px 0 #ff4d1e, 6px 6px 0 rgba(0,0,0,0.7);
+      word-break: break-word;
+    }
+
+    .sub-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--orange-bright);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .sub-title i {
+      font-style: normal;
+      font-size: 1.6rem;
+    }
+
+    /* Кнопка СКАЧАТЬ (активная, ведёт на Google Drive) */
+    .download-btn {
+      background: var(--orange-fire);
+      border: none;
+      color: #0a0a0a;
+      font-weight: 900;
+      font-size: 2rem;
+      padding: 1.2rem 2.8rem;
+      border-radius: 60px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      background: linear-gradient(135deg, #ff7b24, #ff3c00);
+      border: 2px solid #ffab76;
+      box-shadow: 0 8px 20px rgba(255, 85, 0, 0.7);
+      transition: all 0.2s ease;
+      width: fit-content;
+      margin-top: 0.5rem;
+      margin-bottom: 0.8rem;
+      text-decoration: none;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(135deg, #ff9442, #ff4f1a);
+      box-shadow: 0 10px 28px #ff5500;
+      transform: translateY(-2px);
+      border-color: white;
+      color: #000;
+    }
+
+    .download-btn:active {
+      transform: scale(0.97);
+    }
+
+    .stub-note {
+      font-size: 0.85rem;
+      color: #ffab91;
+      margin-left: 0.5rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    /* Telegram канал блок */
+    .telegram-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: #1e1e1e;
+      border-left: 5px solid var(--red-dark);
+    }
+
+    .tg-channel a {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: #2b2b2b;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+      border: 1px solid #ff5722;
+    }
+
+    .tg-channel a:hover {
+      background: #3a2f2a;
+      border-color: #ff8c42;
+      color: #ffb787;
+    }
+
+    .rage-tag {
+      color: var(--red-aggressive);
+      font-weight: 800;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+    }
+
+    /* Игровой контент / описание */
+    .game-desc {
+      font-size: 1.1rem;
+      margin: 1.2rem 0;
+      color: #ddd;
+    }
+
+    .orange-highlight {
+      color: var(--orange-fire);
+      font-weight: 700;
+    }
+
+    .red-highlight {
+      color: #ff3c3c;
+      font-weight: 700;
+    }
+
+    hr {
+      border: 0.5px solid #3a3a3a;
+      margin: 1.8rem 0 1rem;
+    }
+
+    /* Подвал с рекламой и контактами */
+    .footer-ad {
+      margin-top: 0.5rem;
+      background: #0b0b0b;
+      border: 1px dashed #ff5e1a;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      background: #121212;
+    }
+
+    .ad-text {
+      font-size: 1rem;
+      color: #aaa;
+      letter-spacing: 0.5px;
+    }
+
+    .gim-link {
+      color: var(--orange-bright);
+      font-weight: 800;
+      font-size: 1.4rem;
+      text-decoration: none;
+      background: #1f1f1f;
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+      display: inline-block;
+      transition: 0.25s;
+      border: 1px solid #ff6e2e;
+    }
+
+    .gim-link:hover {
+      background: #2c1f18;
+      color: #ffffff;
+      border-color: #ff3d00;
+      box-shadow: 0 0 15px #ff4f1a;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* Стили для кнопок-ссылок в подвале */
+    .dev-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 0.8rem 0;
+    }
+
+    .dev-btn {
+      background: #2a2a2a;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid #444;
+      transition: all 0.2s;
+      letter-spacing: 0.4px;
+    }
+
+    .dev-btn:hover {
+      background: #3d2c24;
+      border-color: var(--orange-fire);
+      color: #ffb38b;
+      box-shadow: 0 0 12px #ff4d1e;
+    }
+
+    .dev-btn.tg-btn {
+      background: #1e1e1e;
+      border-color: #d32f2f;
+    }
+
+    .dev-btn.download-dev {
+      background: #b71c1c;
+      border-color: #ff5e3a;
+      font-weight: 700;
+    }
+
+    .dev-btn.download-dev:hover {
+      background: #d32f2f;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 550px) {
+      .main-title {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+      .founder-contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .download-btn {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    
+    <!-- САМЫЙ ВЕРХ: Связаться с основателем -->
+    <div class="founder-contact card" style="border-radius: 30px;">
+      <div class="founder-text">
+         <span>Связаться с основателем</span>
+      </div>
+      <a href="https://t.me/DEV_DOZA" target="_blank" rel="noopener noreferrer" class="founder-link">
+         Написать...
+      </a>
+    </div>
+
+    <!-- Основной блок игры SPRAY RUSSIA -->
+    <div class="card" style="text-align: center;">
+      <h1 class="main-title">SPRAY<br>RUSSIA</h1>
+      <div class="sub-title">
+        <i>🔥</i>Твой РП проэкт на телефоне! Качай и играй в кайф с бонусом 70.000.000 ИВ! <i>🔥</i>
+      </div>
+      
+      <!-- Кнопка Скачать (активная ссылка на Google Drive) -->
+      <a href = "https://drive.google.com/file/d/1_qwp-16t1tb_bLmCoTAjNW-g-xEDfBv8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="download-btn" id="mainDownloadBtn">
+        СКАЧАТЬ
+      </a>
+      <div style="font-size: 0.85rem; color: #ff6e40; margin-top: 0.3rem;">
+        APK файл (Google Drive)
+      </div>
+
+      <hr>
+      
+      <div class="game-desc">
+        <span class="orange-highlight">SPRAY RUSSIA</span> Топовая копия Black Russia с бонусом 70.000.000 ИВ и 100 доната, регистрируйся и покупай что захочешь! Ждем тебя на 
+        <span class="red-highlight">SPRAY</span> RUSSIA
+      </div>
+
+      <!-- Telegram канал (как запрошено) -->
+      <div class="telegram-section" style="margin-top: 1.5rem; justify-content: center;">
+        <span class="rage-tag"></span>
+        <div class="tg-channel">
+          <a href="https://t.me/rage_russia1488" target="_blank" rel="noopener noreferrer">
+            <span>📢 Telegram канал</span>
+          </a>
+        </div>
+      </div>
+      <div style="margin-top: 0.8rem; font-size: 0.9rem; color: #b0b0b0;">
+        @rage_russia1488
+      </div>
+    </div>
+
+    <!-- Дополнительный блок в стиле (можно оставить пустым или с атмосферой) -->
+    <div class="card" style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+      <span style="color: var(--orange-fire); font-weight: 700;">НАШИ РАЗРАБОТЧИКИ</span>
+      <span style="color: #d32f2f;">@DEV_DOZA</span>
+      <span style="color: #ff6b1a;">@Twiks_Nadoze</span>
+      <span style="color: #d32f2f;">Kitty_Kittys</span>
+    </div>
+
+    <!-- ПОДВАЛ сайта: мини-реклама GimPrograms / GimStudios + ссылки разработчика -->
+    <div class="footer-ad">
+      <div class="ad-text">
+        <span style="color:#ff8c42;">●</span> Партнёрский проект <span style="color:#ff8c42;">●</span>
+      </div>
+      <a href="https://dimastwa0sopsi.github.io/GimStudiosWeb/" target="_blank" rel="noopener noreferrer" class="gim-link">
+        🔥 GimPrograms
+      </a>
+      <div class="small-note">
+        GimStudios — Разработчик веб сайтов.
+      </div>
+      
+      <!-- Блок ссылок разработчика (подвал) -->
+      <div class="dev-links">
+        <!-- Ссылка t.me/DEV_DOZA с возможностью открыть приложение -->
+        <a href="https://t.me/DEV_DOZA" target="_blank" rel="noopener noreferrer" class="dev-btn tg-btn">
+          💬 @DEV_DOZA
+        </a>
+        <!-- Канал RAGE RUSSIA -->
+        <a href="https://t.me/rage_russia1488" target="_blank" rel="noopener noreferrer" class="dev-btn">
+          📢 Канал SPRAY RUSSIA
+        </a>
+        <!-- Кнопка СКАЧАТЬ вместо длинной ссылки -->
+        <a href="https://drive.google.com/file/d/1_qwp-16t1tb_bLmCoTAjNW-g-xEDfBv8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="dev-btn download-dev">
+          ⬇️ СКАЧАТЬ
+        </a>
+      </div>
+
+      <div style="font-size: 0.75rem; color: #5a5a5a; margin-top: 0.3rem;">
+        © 2025 SPRAY RUSSIA
+      </div>
+    </div>
+  </div>
+
+  <!-- Небольшой скрипт для удобства: оставил проверку клика, но теперь ссылка рабочая -->
+  <script>
+    (function() {
+      // Никакой заглушки больше нет — кнопка ведёт на Google Drive.
+      // При желании можно добавить аналитику или предупреждение, но не удаляем переход.
+      const mainBtn = document.getElementById('mainDownloadBtn');
+      if (mainBtn) {
+        mainBtn.addEventListener('click', function(e) {
+          // Здесь можно в будущем добавить счётчик скачиваний или ещё что-то.
+          // Ничего не блокируем, ссылка работает как обычная.
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
